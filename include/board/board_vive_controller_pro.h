@@ -19,6 +19,8 @@
 /* a 32 kHz crystal */
 #define BOARD_SLCK_BYPASS 0
 
+#define BOARD_SOFT_OFF_AGAIN_MS 500
+
 /* the console */
 #define BOARD_UART USART0
 #define BOARD_UART_FLEXCOM FLEXCOM0
@@ -52,6 +54,9 @@
 #define BOARD_SPI2_Handler FLEXCOM5_Handler
 
 #define BOARD_IMU_DRIVERS &imu_invensense
+#define BOARD_TRACKPAD &trackpad_40mm
+#define BOARD_PAD_CLICK_TOUCHES
+#define BOARD_REMAP_AT_INTAKE 1
 
 /* clang-format off */
 
@@ -196,11 +201,6 @@
         { "use_bq72xxx_ext_ts", FLAG, 1, 0 },                  \
         { "haptics", FLAG, 1, 0 },                             \
         { "trackpad", FLAG, 1, 0 },                            \
-        { "trackpad_swap_xy", FLAG, 1, 0 },                    \
-        { "trackpad_range_xmin", NUMBER, 370, 0 },             \
-        { "trackpad_range_xmax", NUMBER, 1870, 0 },            \
-        { "trackpad_range_ymin", NUMBER, 1980, 0 },            \
-        { "trackpad_range_ymax", NUMBER, 420, 0 },             \
         { "trigger", FLAG, 1, 0 },                             \
         { "trigger_field_min", NUMBER, 650, 0 },               \
         { "trigger_field_max", NUMBER, 1300, 0 },              \

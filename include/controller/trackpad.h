@@ -10,11 +10,8 @@
 #ifndef TRACKPAD_H
 #define TRACKPAD_H
 
+#include "board_def.h"
 #include "common.h"
-
-bool trackpad_start(void);
-void trackpad_tick(void);
-bool trackpad_report(uint8_t out[8]);
 
 /* how many measurements, and cells */
 struct tp_geo {
@@ -168,7 +165,23 @@ struct tp_pad {
 	const struct tp_range *range_x, *range_y;
 	uint8_t swap;
 	int16_t *stage;
-	uint8_t show_xyz, show_raw, save; /* never set */
+	uint8_t show_xyz, show_raw, save;
+	uint8_t wires; /* how the pad's lines reach the chip */
 };
+
+/* what makes a report of the picture */
+struct trackpad_driver {
+	void (*start)(struct tp_pad *p, uint8_t kind);
+	void (*frame)(struct tp_pad *p, uint8_t out[8]);
+	void (*calibrate)(struct tp_pad *p); /* store the untouched pad anew */
+};
+
+extern const struct trackpad_driver trackpad_generic, trackpad_40mm;
+
+bool trackpad_start(void);
+void trackpad_tick(void);
+bool trackpad_report(uint8_t out[8]);
+void trackpad_calibrate(void);
+void trackpad_command(const char *what);
 
 #endif
